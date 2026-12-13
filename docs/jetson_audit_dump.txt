@@ -1,0 +1,562 @@
+============================================================
+LITE 3 PERCEPTION HOST READ-ONLY AUDIT
+Timestamp: 2026-12-13T13:02:46+07:00
+============================================================
+
+### 1. SYSTEM & NETWORK
+ubuntu
+lo               UNKNOWN        127.0.0.1/8 
+eth0             UP             192.168.1.103/24 
+wlan0            UP             192.168.200.42/24 
+tailscale0       UNKNOWN        100.110.195.31/32 
+docker0          DOWN           172.17.0.1/16 
+br-f5ffe7a79112  UP             172.20.0.1/16 
+default via 192.168.200.1 dev wlan0 proto dhcp metric 600 
+169.254.0.0/16 dev docker0 scope link metric 1000 linkdown 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.20.0.0/16 dev br-f5ffe7a79112 proto kernel scope link src 172.20.0.1 
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.103 metric 100 
+192.168.200.0/24 dev wlan0 proto kernel scope link src 192.168.200.42 metric 600 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  233G  179G   42G  82% /
+/dev/nvme0n1p1  233G  179G   42G  82% /
+              total        used        free      shared  buff/cache   available
+Mem:           15Gi       1.6Gi        12Gi        19Mi       1.2Gi        13Gi
+Swap:         7.6Gi          0B       7.6Gi
+Architecture:                    aarch64
+CPU(s):                          8
+On-line CPU(s) list:             0-7
+Model name:                      ARMv8 Processor rev 1 (v8l)
+Software part of jetson-stats 4.3.2 - (c) 2024, Raffaello Bonghi
+Model: [1mNVIDIA Orin NX Developer Kit[0m - Jetpack [1m5.1.2[0m [L4T [1m35.4.1[0m]
+[92m[1mNV Power Mode[0m[0m[[1m3[0m]: [1m25W[0m
+[92m[1mSerial Number:[0m[0m [XXX Show with: jetson_release -s XXX]
+[92m[1mHardware:[0m[0m
+ - [1mP-Number[0m: p3767-0000
+ - [1mModule[0m: NVIDIA Jetson Orin NX (16GB ram)
+[92m[1mPlatform:[0m[0m
+ - [1mDistribution[0m: Ubuntu 20.04 focal
+ - [1mRelease[0m: 5.10.120-tegra
+[92m[1mjtop:[0m[0m
+ - [1mVersion[0m: 4.3.2
+ - [1mService[0m: [92mActive[0m
+[92m[1mLibraries:[0m[0m
+ - [1mCUDA[0m: 11.4.315
+ - [1mcuDNN[0m: 8.6.0.166
+ - [1mTensorRT[0m: 8.5.2.2
+ - [1mVPI[0m: 2.3.9
+ - [1mVulkan[0m: 1.3.204
+ - [1mOpenCV[0m: 4.5.4 - with CUDA: [91mNO[0m
+
+### 2. ROS ENVIRONMENT & WORKSPACES
+USER=ysc HOME=/home/ysc
+ROS_MASTER_URI=http://localhost:11311
+ROS_IP=unset
+ROS_HOSTNAME=unset
+ROS_PACKAGE_PATH=/opt/ros/noetic/share
+total 7640640
+drwxr-xr-x   55 ysc  ysc        4096 Dec 11 18:02 .
+drwxr-xr-x    3 root root       4096 May  2  2025 ..
+-rw-rw-r--    1 ysc  ysc        9311 Jul 15  2025 .99-realsense-libusb.rules
+-rw-------    1 ysc  ysc       12116 Dec 19  2025 .ICEauthority
+-rw-------    1 ysc  ysc         415 Dec 11 14:58 .Xauthority
+-rw-------    1 ysc  ysc       47084 Dec 11 18:02 .bash_history
+-rw-r--r--    1 ysc  ysc         220 May  2  2025 .bash_logout
+-rw-r--r--    1 ysc  ysc        4543 May  1  2026 .bashrc
+drwxr-xr-x   53 ysc  ysc        4096 Dec  9 13:54 .cache
+drwxrwxr-x    3 ysc  ysc        4096 Nov  1  2023 .cmake
+drwxrwxr-x    2 ysc  ysc        4096 Jun  2  2025 .conda
+drwx------   37 ysc  ysc        4096 Dec  9 13:53 .config
+drwx------    6 ysc  ysc        4096 Dec  9 13:54 .copilot
+drwx------    3 ysc  ysc        4096 Oct 31  2023 .dbus
+-rw-r--r--    1 ysc  ysc          23 Nov 10  2025 .dmrc
+drwxrwxr-x    3 ysc  ysc        4096 May  4  2026 .docker
+drwxrwxr-x    3 ysc  ysc        4096 Jun  2  2025 .dotnet
+-rw-rw-r--    1 ysc  ysc          60 Jun  2  2025 .gitconfig
+drwx------    2 root root       4096 May  2  2025 .gnupg
+drwxrwxr-x    2 ysc  ysc        4096 Mar 28  2023 .gphoto
+-rw-------    1 ysc  ysc          49 Nov  6  2025 .lesshst
+drwxr-xr-x    5 ysc  ysc        4096 May  2  2025 .local
+drwx------    4 ysc  ysc        4096 May  2  2025 .mozilla
+drwx------    3 ysc  ysc        4096 Nov  1  2023 .nv
+drwx------ 1154 ysc  ysc      106496 Apr  8  2026 .nx
+-rw-r--r--    1 ysc  ysc         807 May  2  2025 .profile
+drwxrwxr-x   14 ysc  ysc        4096 May  2  2025 .pyenv
+-rw-------    1 ysc  ysc        6356 Feb 10  2026 .python_history
+drwx------    2 ysc  ysc        4096 May  2  2025 .qt
+-rw-rw-r--    1 ysc  ysc       18432 Jul 15  2025 .realsense-config.json
+drwxrwxr-x    5 ysc  ysc        4096 Dec 13 11:30 .ros
+drwxrwxr-x    2 ysc  ysc        4096 May  2  2025 .rviz
+drwx------    2 ysc  ysc        4096 Nov 10  2025 .ssh
+-rw-r--r--    1 ysc  ysc           0 May  2  2025 .sudo_as_admin_successful
+drwx------    4 ysc  ysc        4096 Nov 10  2025 .thumbnails
+-rw-------    1 ysc  ysc       18322 Dec 14  2025 .viminfo
+drwxrwxr-x    2 ysc  ysc        4096 Nov  7  2025 .vscode
+drwxr-x---    6 ysc  ysc        4096 Dec 10 11:25 .vscode-server
+-rw-rw-r--    1 ysc  ysc         479 Dec 10 10:07 .wget-hsts
+-rw-------    1 ysc  ysc       18463 Dec 19  2025 .xsession-errors
+-rw-------    1 ysc  ysc       13679 Dec 19  2025 .xsession-errors.old
+-rw-r--r--    1 ysc  ysc        4017 May  2  2025 .xsessionrc
+-rw-rw-r--    1 ysc  ysc         376 Jun  3  2025 CUDA_verif.py
+drwxr-xr-x    2 ysc  ysc        4096 May  5  2025 Desktop
+drwxr-xr-x    8 ysc  ysc        4096 Dec 17  2025 Documents
+-rw-r--r--    1 ysc  ysc  1580147766 May  2  2025 Documents.zip
+drwxr-xr-x    2 ysc  ysc        4096 Feb  9  2026 Downloads
+drwxr-xr-x    2 ysc  ysc        4096 May  2  2025 Music
+drwxr-xr-x    2 ysc  ysc        4096 May  2  2025 Pictures
+drwxr-xr-x    2 ysc  ysc        4096 May  2  2025 Public
+drwxrwxr-x    2 ysc  ysc        4096 Dec 17  2025 ROSBAGTEST
+drwxrwxr-x    4 ysc  ysc        4096 Jul 29  2025 Sampah-env
+drwxr-xr-x    2 ysc  ysc        4096 May  2  2025 Templates
+drwxr-xr-x    2 ysc  ysc        4096 May  2  2025 Videos
+drwxrwxr-x    4 ysc  ysc        4096 Nov  8  2025 build
+-rw-r--r--    1 root root  297421471 May 20  2026 clickhouse_backup.tar.gz
+-rw-rw-r--    1 ysc  ysc        3843 Jun  3  2025 conda_requirements.txt
+-rw-rw-r--    1 ysc  ysc        5679 Jun  3  2025 conda_robotdog_req.txt
+-rw-rw-r--    1 ysc  ysc  2209478241 Dec 10 14:25 full_run.bag
+-rw-rw-r--    1 ysc  ysc     6021120 Dec 10 18:54 full_run_seond_team.zip
+drwxrwxr-x    2 ysc  ysc        4096 Nov 17 21:11 github_key_risang
+-rwxrwxr-x    1 ysc  ysc         937 Jun 22 01:46 go2rtc.yaml
+-rwxr-xr-x    1 ysc  ysc     4649108 Feb  4  2026 go2rtc_linux_arm64
+drwxrwxr-x    5 ysc  ysc        4096 Jul 29  2025 gpt_env
+-rwxrwxr-x    1 ysc  ysc         364 Nov 12  2025 interactive.sh
+drwxrwxr-x    2 ysc  ysc        4096 Mar  2  2026 ioh
+-rw-rw-r--    1 ysc  ysc        1236 Feb 27  2026 ioh-config.yaml
+drwxrwxr-x    7 ysc  ysc        4096 Feb 27  2026 ioh-robodog-webrtc
+drwxrwxr-x   16 ysc  ysc        4096 May 20  2026 langfuse
+drwxr-xr-x    6 ysc  ysc        4096 Mar 28  2023 libserialport
+-rw-r--r--    1 ysc  ysc      926001 May  2  2025 libserialport.zip
+-rw-rw-r--    1 ysc  ysc      381936 Nov 11  2025 libslang2-dev_2.3.2-4_arm64.deb
+drwxrwxr-x    5 ysc  ysc        4096 Nov 17 21:15 lite3-slam-web-interface
+drwxrwxr-x    4 ysc  ysc        4096 Dec 10 10:05 lite3_vision_test
+drwxrwxr-x    5 ysc  ysc        4096 Dec 10 10:09 lite3_vision_ws
+drwxrwxr-x   14 ysc  ysc        4096 Dec 10 11:01 lite3_ws
+drwxrwxr-x   18 ysc  ysc        4096 Apr 15  2026 lite_cog
+-rw-r--r--    1 ysc  ysc  1298767855 May  2  2025 lite_cog.zip
+drwxrwxr-x   19 ysc  ysc        4096 Jan 11  2026 miniconda3
+drwxrwxr-x    5 ysc  ysc        4096 Dec  9 11:40 mission_ws
+drwxrwxr-x    4 ysc  ysc        4096 Dec  9 13:45 mobil_robot_group_1_2026
+-rw-------    1 ysc  ysc         216 Feb 10  2026 nohup.out
+-rw-rw-r--    1 ysc  ysc           0 Feb 23  2026 out.mp4
+-rw-rw-r--    1 ysc  ysc     1232510 Feb 24  2026 output.mp4
+-rw-rw-r--    1 ysc  ysc    15390123 Feb 21  2026 output1.mp4
+-rw-rw-r--    1 ysc  ysc    10319397 Feb 21  2026 output2.mp4
+-rw-rw-r--    1 ysc  ysc           0 Feb 23  2026 output_2mbps.mp4
+-rw-rw-r--    1 ysc  ysc     1442867 Feb 27  2026 outputcoba.mp4
+-rw-rw-r--    1 ysc  ysc    96611704 Feb 24  2026 outputsss.mp4
+drwxrwxr-x    3 ysc  ysc        4096 May  2  2025 realsense
+-rw-rw-r--    1 ysc  ysc     4103378 Feb 21  2026 record_command_apartemen_1.mp4
+-rw-rw-r--    1 ysc  ysc   165842876 Feb 21  2026 record_command_apartemen_dapur_1.mp4
+-rw-rw-r--    1 ysc  ysc   134155214 Feb 21  2026 record_command_apartemen_dapur_2.mp4
+-rw-rw-r--    1 ysc  ysc    48805842 Feb 21  2026 record_command_apartemen_dapur_3.mp4
+-rw-rw-r--    1 ysc  ysc    78697034 Feb 21  2026 record_command_apartemen_dapur_4.mp4
+-rw-rw-r--    1 ysc  ysc    64078671 Feb 21  2026 record_command_apartemen_dapur_5.mp4
+-rw-rw-r--    1 ysc  ysc    42736724 Feb 21  2026 record_command_kedua_hazard.mp4
+-rw-rw-r--    1 ysc  ysc    12062054 Feb 21  2026 record_command_pertama_di_lab.mp4
+-rw-rw-r--    1 ysc  ysc      615796 Feb 28  2026 record_usecase_indosat_00.mp4
+-rw-rw-r--    1 ysc  ysc    14363377 Feb 27  2026 record_usecase_indosat_001.mp4
+-rw-rw-r--    1 ysc  ysc   287831132 Feb 28  2026 record_usecase_indosat_01.mp4
+-rw-rw-r--    1 ysc  ysc   602144816 Feb 28  2026 record_usecase_indosat_03.mp4
+-rw-rw-r--    1 ysc  ysc     4453797 Feb 27  2026 rekaman.mp4
+drwxrwxr-x   11 ysc  ysc        4096 Oct 30 13:31 robodog-inspection-web
+drwxrwxr-x    7 ysc  ysc        4096 Sep 18 19:07 robodog_ano
+-rw-rw-r--    1 ysc  ysc     2542114 Sep 18 19:10 robodog_ano.tar.gz
+drwxrwxr-x    9 ysc  ysc        4096 Dec 10 14:14 robot_group_1_2026
+lrwxrwxrwx    1 ysc  ysc          28 Dec 16  2025 rosbags -> /media/ysc/ROSBAGSSD/rosbags
+drwxrwxr-x    5 ysc  ysc        4096 Feb 24  2026 rtsp
+-rw-rw-r--    1 ysc  ysc        1162 Feb 23  2026 rtsp_2mbps.py
+-rw-rw-r--    1 ysc  ysc   646214457 Dec 10 19:05 run_team_2.bag
+-rw-rw-r--    1 ysc  ysc       42000 May 15  2026 snapshot.jpg
+-rw-r--r--    1 root root          0 Apr 21  2026 start_ano
+-rwxrwxr-x    1 ysc  ysc        4210 Apr 10  2026 start_robotdog.sh
+-rw-rw-r--    1 ysc  ysc         115 Dec  6  2025 survey
+-rw-rw-r--    1 ysc  ysc     1641142 Feb 23  2026 sw.mp4
+-rw-rw-r--    1 ysc  ysc        1467 Feb  4  2026 test.py
+-rw-rw-r--    1 ysc  ysc           0 Feb 24  2026 test.ts
+-rw-rw-r--    1 ysc  ysc     2685948 Feb 25  2026 test_orin.mp4
+-rw-rw-r--    1 ysc  ysc     2309029 Feb 23  2026 testsss.mp4
+-rw-rw-r--    1 ysc  ysc     1212372 Feb 23  2026 testtt.mp4
+-rw-rw-r--    1 ysc  ysc   184002855 Jun  3  2025 torch-1.11.0-cp38-cp38-linux_aarch64.whl
+drwxrwxr-x   19 ysc  ysc        4096 Jun  3  2025 torchvision
+--- Catkin Workspaces ---
+/home/ysc/lite_cog/drivers/mid360_ws/.catkin_workspace
+/home/ysc/lite_cog/drivers/orbbec_ws/.catkin_workspace
+/home/ysc/lite_cog/drivers/realsense_ws/.catkin_workspace
+/home/ysc/lite_cog/drivers/leishen_ws/.catkin_workspace
+/home/ysc/lite_cog/voa/.catkin_workspace
+/home/ysc/lite_cog/slam/.catkin_workspace
+/home/ysc/lite_cog/sagittarius/.catkin_workspace
+/home/ysc/lite_cog/nav/.catkin_workspace
+/home/ysc/lite_cog/camera/.catkin_workspace
+/home/ysc/lite_cog/transfer/.catkin_workspace
+/home/ysc/lite_cog/orb-slam/.catkin_workspace
+/home/ysc/lite_cog/pipeline/.catkin_workspace
+/home/ysc/lite_cog/rosboard/.catkin_workspace
+/home/ysc/mission_ws/.catkin_workspace
+/home/ysc/robot_group_1_2026/ros_ws/.catkin_workspace
+/home/ysc/lite3_ws/.catkin_workspace
+/home/ysc/lite3_vision_ws/.catkin_workspace
+--- Autostart / Systemd / Bashrc ---
+robodog-lidar.service                      enabled enabled      
+robodog-realsense.service                  enabled enabled      
+robodog-rosbridge.service                  enabled enabled      
+--- ~/.bashrc ROS lines ---
+123:#ROS1
+124:source /opt/ros/noetic/setup.bash
+126:#ROS2
+127:#source /opt/ros/foxy/setup.bash
+136:alias srconda='source /home/ysc/miniconda3/bin/activate'
+137:alias srros='source /opt/ros/noetic/setup.bash'
+138:alias start_robot="srconda && conda activate robotdog && cd ~/lite_cog/camera/ && source devel/setup.bash"
+
+### 3. ACTIVE ROS GRAPH & TOPICS
+--- rosnode list ---
+/camera/realsense2_camera
+/camera/realsense2_camera_manager
+/lslidar_driver_node
+/nx2app
+/qnx2ros
+/ros2qnx
+/ros_mcp_manager_3009_1797136232029
+/rosapi
+/rosbridge_websocket
+/rosout
+/sensor_checker
+--- rostopic list ---
+/battery_level
+/camera/color/camera_info
+/camera/color/image_raw
+/camera/color/image_raw/compressed
+/camera/color/image_raw/compressed/parameter_descriptions
+/camera/color/image_raw/compressed/parameter_updates
+/camera/color/image_raw/compressedDepth
+/camera/color/image_raw/compressedDepth/parameter_descriptions
+/camera/color/image_raw/compressedDepth/parameter_updates
+/camera/color/image_raw/theora
+/camera/color/image_raw/theora/parameter_descriptions
+/camera/color/image_raw/theora/parameter_updates
+/camera/color/metadata
+/camera/depth/camera_info
+/camera/depth/color/points
+/camera/depth/image_rect_raw
+/camera/depth/image_rect_raw/compressed
+/camera/depth/image_rect_raw/compressed/parameter_descriptions
+/camera/depth/image_rect_raw/compressed/parameter_updates
+/camera/depth/image_rect_raw/compressedDepth
+/camera/depth/image_rect_raw/compressedDepth/parameter_descriptions
+/camera/depth/image_rect_raw/compressedDepth/parameter_updates
+/camera/depth/image_rect_raw/theora
+/camera/depth/image_rect_raw/theora/parameter_descriptions
+/camera/depth/image_rect_raw/theora/parameter_updates
+/camera/depth/metadata
+/camera/extrinsics/depth_to_color
+/camera/motion_module/parameter_descriptions
+/camera/motion_module/parameter_updates
+/camera/pointcloud/parameter_descriptions
+/camera/pointcloud/parameter_updates
+/camera/realsense2_camera_manager/bond
+/camera/rgb_camera/auto_exposure_roi/parameter_descriptions
+/camera/rgb_camera/auto_exposure_roi/parameter_updates
+/camera/rgb_camera/parameter_descriptions
+/camera/rgb_camera/parameter_updates
+/camera/stereo_module/auto_exposure_roi/parameter_descriptions
+/camera/stereo_module/auto_exposure_roi/parameter_updates
+/camera/stereo_module/parameter_descriptions
+/camera/stereo_module/parameter_updates
+/client_count
+/cmd_vel
+/cmd_vel_corrected
+/commands/joy_raw
+/complex_cmd
+/connected_clients
+/diagnostics
+/handle_state
+/imu/data
+/joint_states
+/leg_odom
+/leg_odom2
+/move_base/cancel
+/move_base/feedback
+/move_base/goal
+/move_base/result
+/move_base/status
+/robot_basic_state
+/rosout
+/rosout_agg
+/rslidar_points
+/scan
+/sensor_status/imu_isalive
+/sensor_status/joint_isalive
+/sensor_status/lidar_isalive
+/sensor_status/odom2_isalive
+/sensor_status/odom_isalive
+/sensor_status/realsense_isalive
+/sensor_status/ultrasound_isalive
+/simple_cmd
+/tf
+/tf_static
+/us_publisher/ultrasound_distance
+--- rostopic info /cmd_vel ---
+Type: geometry_msgs/Twist
+
+Publishers: 
+ * /ros_mcp_manager_3009_1797136232029 (http://ubuntu:33197/)
+
+Subscribers: 
+ * /ros2qnx (http://ubuntu:38477/)
+
+
+--- rostopic info /cmd_vel_corrected ---
+Type: geometry_msgs/Twist
+
+Publishers: None
+
+Subscribers: 
+ * /ros2qnx (http://ubuntu:38477/)
+
+
+--- rostopic info /scan ---
+Type: sensor_msgs/LaserScan
+
+Publishers: 
+ * /lslidar_driver_node (http://ubuntu:35603/)
+
+Subscribers: None
+
+
+--- rostopic info /rslidar_points ---
+Type: sensor_msgs/PointCloud2
+
+Publishers: 
+ * /lslidar_driver_node (http://ubuntu:35603/)
+
+Subscribers: 
+ * /sensor_checker (http://ubuntu:33033/)
+
+
+--- rostopic info /camera/color/image_raw ---
+Type: sensor_msgs/Image
+
+Publishers: 
+ * /camera/realsense2_camera_manager (http://ubuntu:39565/)
+
+Subscribers: None
+
+
+--- rostopic info /camera/color/image_raw/compressed ---
+Type: sensor_msgs/CompressedImage
+
+Publishers: 
+ * /camera/realsense2_camera_manager (http://ubuntu:39565/)
+
+Subscribers: None
+
+
+--- rostopic info /camera/depth/image_rect_raw ---
+Type: sensor_msgs/Image
+
+Publishers: 
+ * /camera/realsense2_camera_manager (http://ubuntu:39565/)
+
+Subscribers: None
+
+
+--- rostopic info /camera/aligned_depth_to_color/image_raw ---
+ERROR: Unknown topic /camera/aligned_depth_to_color/image_raw
+--- rostopic info /leg_odom ---
+Type: geometry_msgs/PoseWithCovarianceStamped
+
+Publishers: 
+ * /qnx2ros (http://ubuntu:42109/)
+
+Subscribers: 
+ * /sensor_checker (http://ubuntu:33033/)
+
+
+--- rostopic info /leg_odom2 ---
+Type: nav_msgs/Odometry
+
+Publishers: 
+ * /qnx2ros (http://ubuntu:42109/)
+
+Subscribers: 
+ * /sensor_checker (http://ubuntu:33033/)
+
+
+--- /camera/color/camera_info (1 msg) ---
+header: 
+  seq: 0
+  stamp: 
+    secs: 1797141784
+    nsecs: 414191723
+  frame_id: "camera_color_optical_frame"
+height: 480
+width: 848
+distortion_model: "plumb_bob"
+D: [0.0, 0.0, 0.0, 0.0, 0.0]
+K: [604.01904296875, 0.0, 433.1359558105469, 0.0, 603.3391723632812, 251.73941040039062, 0.0, 0.0, 1.0]
+R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+P: [604.01904296875, 0.0, 433.1359558105469, 0.0, 0.0, 603.3391723632812, 251.73941040039062, 0.0, 0.0, 0.0, 1.0, 0.0]
+binning_x: 0
+binning_y: 0
+roi: 
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: False
+---
+--- /camera/depth/camera_info (1 msg) ---
+header: 
+  seq: 0
+  stamp: 
+    secs: 1797141786
+    nsecs: 248777866
+  frame_id: "camera_depth_optical_frame"
+height: 240
+width: 424
+distortion_model: "plumb_bob"
+D: [0.0, 0.0, 0.0, 0.0, 0.0]
+K: [212.4683837890625, 0.0, 215.07064819335938, 0.0, 212.4683837890625, 123.10626983642578, 0.0, 0.0, 1.0]
+R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+P: [212.4683837890625, 0.0, 215.07064819335938, 0.0, 0.0, 212.4683837890625, 123.10626983642578, 0.0, 0.0, 0.0, 1.0, 0.0]
+binning_x: 0
+binning_y: 0
+roi: 
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: False
+---
+--- /camera/extrinsics/depth_to_color (1 msg) ---
+header: 
+  seq: 0
+  stamp: 
+    secs: 0
+    nsecs:         0
+  frame_id: "depth_to_color_extrinsics"
+rotation: [0.9998443126678467, -0.016847562044858932, -0.005248815752565861, 0.0168735571205616, 0.9998453855514526, 0.00494827376678586, 0.005164637695997953, -0.005036069080233574, 0.9999739527702332]
+translation: [0.015109986998140812, -5.082897041575052e-05, 0.00019707944011315703]
+---
+--- /tf_static frames ---
+      frame_id: "camera_link"
+    child_frame_id: "camera_depth_frame"
+      frame_id: "camera_depth_frame"
+    child_frame_id: "camera_depth_optical_frame"
+      frame_id: "camera_link"
+    child_frame_id: "camera_color_frame"
+      frame_id: "camera_color_frame"
+    child_frame_id: "camera_color_optical_frame"
+--- move_base params ---
+ERROR: Parameter [/move_base] is not set
+
+### 4. MOVE_BASE / NAVIGATION CONFIG FILES IN HOME
+/home/ysc/lite3_vision_test/ros1/src/lite3_nav/utils/nav_client.cpp
+/home/ysc/.ros/log/json_navigation.log
+/home/ysc/.ros/log/json_navigation.log.1
+/home/ysc/robodog_ano/logs/nav.log
+/home/ysc/robodog_ano/robodog-web/app/components/NavigationMap.tsx
+/home/ysc/robodog_ano/scripts/stop_nav.sh
+/home/ysc/robodog_ano/scripts/start_nav.sh
+/home/ysc/lite_cog/logs/nav.log
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_tes_tf.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_tf.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_indosat.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_testing_map.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_test_lab2.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_test_panggung.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_robotika_demo.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_indosat_kosong.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_tw2_lt9.sh
+/home/ysc/lite_cog/system/scripts/nav/start_nav_map_robotika_full.sh
+/home/ysc/lite_cog/nav/devel/lib/pkgconfig/navigation.pc
+/home/ysc/lite_cog/nav/src/navigation/config/move_base_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/global_planner_params-ori.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/teb_local_planner_params-ori.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/teb_local_planner_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/local_costmap_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/common_costmap_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/teb_local_planner_params-edited1.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/global_planner_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/config/global_costmap_params.yaml
+/home/ysc/lite_cog/nav/src/navigation/launch/navigation.launch
+/home/ysc/lite_cog/camera/devel/lib/my_command_quadruped/check_nav_pose_node
+/home/ysc/lite_cog/camera/devel/lib/my_command_quadruped/nav_setpoint_node
+/home/ysc/lite_cog/camera/devel/lib/my_command_quadruped/my_navigation_node
+/home/ysc/lite_cog/camera/devel/lib/my_command_quadruped/nav_setpoint_cancel_node
+/home/ysc/lite_cog/camera/devel/lib/pkgconfig/my_robot_navigation.pc
+/home/ysc/lite_cog/camera/src/my_robot_navigation/scripts/interactive-indosat-nav.py
+/home/ysc/lite_cog/camera/src/my_robot_navigation/scripts/interactive-indosat-nav.py.backup
+/home/ysc/lite_cog/camera/src/my_robot_navigation/scripts/navigation-robotika.py
+/home/ysc/lite_cog/camera/src/my_robot_navigation/scripts/interactive-indosat-nav-speech.py
+/home/ysc/lite_cog/camera/src/my_robot_navigation/scripts/interactive-indosat-kosong-nav.py
+/home/ysc/lite_cog/camera/src/my_robot_navigation_22sep2025.zip
+/home/ysc/lite_cog/camera/src/my_command_quadruped/src/nav_setpoint_cancel.cpp
+/home/ysc/lite_cog/camera/src/my_command_quadruped/src/my_navigation.cpp
+/home/ysc/lite_cog/camera/src/my_command_quadruped/src/check_nav_pose.cpp
+/home/ysc/lite_cog/camera/src/my_command_quadruped/src/nav_setpoint.cpp
+/home/ysc/lite_cog/camera/src/my_command_quadruped/launch/my_navigation_map_tw2_lt9.launch
+/home/ysc/lite_cog/camera/src/my_command_quadruped/launch/my_navigation_map_tf.launch
+/home/ysc/lite_cog/camera/src/my_command_quadruped/launch/my_navigation_map_robotika_demo.launch
+/home/ysc/lite_cog/camera/src/my_robot_navigation.zip
+/home/ysc/lite_cog/camera/start_nav.sh
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.d.ts
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.react-server.js.map
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.react-server.js
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.react-server.d.ts
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.js.map
+/home/ysc/robodog-inspection-web/node_modules/next/dist/api/navigation.js
+/home/ysc/robodog-inspection-web/node_modules/next/navigation.d.ts
+/home/ysc/robodog-inspection-web/node_modules/next/navigation-types/compat/navigation.d.ts
+/home/ysc/robodog-inspection-web/node_modules/next/navigation.js
+/home/ysc/robodog-inspection-web/node_modules/caniuse-lite/data/features/nav-timing.js
+/home/ysc/robodog-inspection-web/app/components/NavigationMap.tsx
+/home/ysc/mission_ws/src/lite3_mission/scripts/navigation.py
+/home/ysc/mission_ws/src/lite3_mission/scripts/__pycache__/navigation.cpython-38.pyc
+/home/ysc/mobil_robot_group_1_2026/navigation.py
+/home/ysc/mobil_robot_group_1_2026/__pycache__/navigation.cpython-38.pyc
+/home/ysc/robot_group_1_2026/ros_ws/src/lite3_mission/scripts/navigation.py
+/home/ysc/.local/share/Trash/files/teb_local_planner_params (copy).yaml
+/home/ysc/.local/share/Trash/info/teb_local_planner_params (copy).yaml.trashinfo
+/home/ysc/rtsp/ffmpeg/libavcodec/dvd_nav_parser.o
+/home/ysc/rtsp/ffmpeg/libavcodec/dvd_nav_parser.d
+/home/ysc/rtsp/ffmpeg/libavcodec/dvd_nav_parser.c
+/home/ysc/lite3-slam-web-interface/src/components/LocalizationNavView.tsx
+/home/ysc/lite3_ws/build/lite3_nav/catkin_generated/installspace/lite3_navConfig.cmake
+/home/ysc/lite3_ws/build/lite3_nav/catkin_generated/installspace/lite3_navConfig-version.cmake
+/home/ysc/lite3_ws/build/lite3_nav/catkin_generated/installspace/lite3_nav.pc
+/home/ysc/lite3_ws/devel/share/lite3_nav/cmake/lite3_navConfig.cmake
+/home/ysc/lite3_ws/devel/share/lite3_nav/cmake/lite3_navConfig-version.cmake
+/home/ysc/lite3_ws/devel/lib/liblite3_nav_utils.a
+/home/ysc/lite3_ws/devel/lib/pkgconfig/lite3_nav.pc
+/home/ysc/lite3_ws/src/lite3_nav/utils/nav_client.cpp
+
+### 5. INSTALLED ROS & PYTHON ML PACKAGES
+clear_costmap_recovery /opt/ros/noetic/share/clear_costmap_recovery
+costmap_2d /opt/ros/noetic/share/costmap_2d
+costmap_converter /opt/ros/noetic/share/costmap_converter
+hardware_interface /opt/ros/noetic/share/hardware_interface
+mbf_costmap_core /opt/ros/noetic/share/mbf_costmap_core
+move_base /opt/ros/noetic/share/move_base
+move_base_msgs /opt/ros/noetic/share/move_base_msgs
+realsense2_camera /opt/ros/noetic/share/realsense2_camera
+teb_local_planner /opt/ros/noetic/share/teb_local_planner
+Python 3.8.10
+  [NO] torch: No module named 'torch'
+  [OK] torchvision: installed
+  [OK] tensorrt: 8.5.2.2
+  [OK] cv2: 4.2.0
+  [OK] onnxruntime: 1.15.1
+  [NO] ultralytics: No module named 'ultralytics'
+  [OK] scipy: 1.3.3
+  [NO] filterpy: No module named 'filterpy'
+  [OK] rospy: installed
+  [OK] tf2_ros: installed
+  [NO] people_msgs: No module named 'people_msgs'
+  [OK] cv_bridge: installed
+
+============================================================
+END OF AUDIT (output saved to /tmp/jetson_audit_dump.txt)
+============================================================

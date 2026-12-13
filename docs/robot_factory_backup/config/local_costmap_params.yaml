@@ -1,0 +1,8 @@
+
+width: 8
+height: 8
+
+plugins:
+  - {name: static_layer, type: "costmap_2d::StaticLayer"}  
+  - {name: voxel_layer, type: "costmap_2d::VoxelLayer"}  
+  - {name: inflation_layer, type: "costmap_2d::InflationLayer"}  
