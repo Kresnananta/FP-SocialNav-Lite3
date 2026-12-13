@@ -75,8 +75,16 @@ class LegOdomTFBroadcaster:
             stamp = rospy.Time.now()
 
         with self._lock:
-            if self._last_stamp is not None and stamp <= self._last_stamp:
-                return
+            if self._last_stamp is not None:
+                if stamp + rospy.Duration(1.0) < self._last_stamp:
+                    # Handle rosbag --loop time jump backward cleanly
+                    self._last_stamp = None
+                    self._prev_x = None
+                    self._prev_y = None
+                    self._prev_yaw = None
+                    self._latest_twist_rx = None
+                elif stamp <= self._last_stamp:
+                    return
 
             pose = msg.pose.pose
             x = pose.position.x
