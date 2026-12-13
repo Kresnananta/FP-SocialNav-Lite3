@@ -1,0 +1,30 @@
+# ROS 1 catkin build artifacts
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# Rosbags & large media/model binaries
+*.bag
+*.bag.active
+*.pt
+*.onnx
+*.engine
+*.trt
+*.mp4
+*.avi
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local environment secrets
+.env
