@@ -51,7 +51,7 @@ if docker compose version >/dev/null 2>&1; then
 fi
 
 exec docker run --rm -it \
-    --name lite3_ros1_noetic \
+    --name "lite3_ros1_noetic_$$" \
     --network host \
     --ipc host \
     -e "DISPLAY=${DISPLAY:-:0}" \
