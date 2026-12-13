@@ -1,0 +1,7 @@
+<library path="lib/libasymmetric_social_layer">
+  <class name="lite3_social_nav::AsymmetricSocialLayer"
+         type="lite3_social_nav::AsymmetricSocialLayer"
+         base_class_type="costmap_2d::Layer">
+    <description>Asymmetric proxemics social costmap layer with left-passing bias for Lite 3.</description>
+  </class>
+</library>

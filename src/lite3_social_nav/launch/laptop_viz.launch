@@ -1,0 +1,8 @@
+<launch>
+  <arg name="rviz_config" default="$(find lite3_social_nav)/rviz/lite3_social_nav.rviz" />
+  <arg name="reconfigure" default="false" />
+
+  <node pkg="rviz" type="rviz" name="lite3_social_rviz" args="-d $(arg rviz_config)" output="screen" />
+
+  <node if="$(arg reconfigure)" pkg="rqt_reconfigure" type="rqt_reconfigure" name="social_reconfigure" output="screen" />
+</launch>

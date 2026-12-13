@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>lite3_social_nav</name>
+  <version>0.1.0</version>
+  <description>Social navigation stack for DEEP Robotics Jueying Lite 3 (3D human tracking, asymmetric social costmap layer, SFM, and safety filter).</description>
+
+  <maintainer email="akresnaananta@gmail.com">Kresnananta</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>costmap_2d</depend>
+  <depend>cv_bridge</depend>
+  <depend>dynamic_reconfigure</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <export>
+    <costmap_2d plugin="${prefix}/costmap_plugins.xml"/>
+  </export>
+</package>
