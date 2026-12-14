@@ -94,6 +94,7 @@ install(FILES costmap_plugins.xml
 catkin_install_python(PROGRAMS
   scripts/leg_odom_tf_broadcaster.py
   scripts/human_detector_2d_node.py
+  scripts/human_tracker_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 

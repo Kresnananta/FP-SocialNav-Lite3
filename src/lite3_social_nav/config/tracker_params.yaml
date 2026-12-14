@@ -18,6 +18,8 @@ min_hits: 2
 
 # 3D depth projection & coordinate transform
 target_frame: odom
+base_frame: base_link
+max_sync_slop: 0.12
 min_depth: 0.35
 max_depth: 5.0
 min_roi_points: 15
@@ -28,5 +30,19 @@ camera_mount_roll: 0.0
 camera_mount_pitch: 0.0
 camera_mount_yaw: 0.0
 
+# 2D/3D Kalman velocity & track lifecycle
+min_confirm_hits: 3
+coast_timeout: 0.8
+kf_meas_std: 0.18
+kf_accel_std: 1.0
+max_human_speed: 2.5
+stationary_speed_thresh: 0.20
+max_jump_dist: 1.2
+
+# Outputs & RViz proxemics markers
+intimate_radius: 0.45
+personal_radius: 1.20
+tracked_persons_topic: /social_nav/tracked_persons
+markers_topic: /social_nav/human_markers
 publish_debug_image: true
 debug_topic: /social_nav/detector_debug/compressed

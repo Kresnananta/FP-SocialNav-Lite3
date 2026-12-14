@@ -1,0 +1,40 @@
+<launch>
+  <arg name="model_path" default="/home/ysc/social_nav_ws/models/yolov8n_fp16.engine" />
+  <arg name="target_frame" default="odom" />
+  <arg name="publish_camera_tf" default="true" />
+  <arg name="publish_odom_tf" default="false" />
+
+  <arg name="camera_x" default="0.28" />
+  <arg name="camera_y" default="0.0" />
+  <arg name="camera_z" default="0.10" />
+  <arg name="camera_roll" default="0.0" />
+  <arg name="camera_pitch" default="0.0" />
+  <arg name="camera_yaw" default="0.0" />
+
+  <node if="$(arg publish_odom_tf)"
+        pkg="lite3_social_nav"
+        type="leg_odom_tf_broadcaster.py"
+        name="leg_odom_tf_broadcaster"
+        output="screen">
+    <param name="odom_frame" value="odom" />
+    <param name="base_frame" value="base_link" />
+    <param name="flatten_2d" value="true" />
+    <param name="publish_tf" value="true" />
+    <param name="output_odom_topic" value="/social_nav/odom" />
+  </node>
+
+  <node if="$(arg publish_camera_tf)"
+        pkg="tf"
+        type="static_transform_publisher"
+        name="camera2base_publisher"
+        args="$(arg camera_x) $(arg camera_y) $(arg camera_z) $(arg camera_yaw) $(arg camera_pitch) $(arg camera_roll) base_link camera_link 50" />
+
+  <node pkg="lite3_social_nav"
+        type="human_tracker_node.py"
+        name="human_tracker_node"
+        output="screen">
+    <rosparam file="$(find lite3_social_nav)/config/tracker_params.yaml" command="load" />
+    <param name="model_path" value="$(arg model_path)" />
+    <param name="target_frame" value="$(arg target_frame)" />
+  </node>
+</launch>

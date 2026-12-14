@@ -7,6 +7,8 @@
   <arg name="map_file" default="/ws/maps/lab_660x300.yaml" />
   <arg name="publish_map_odom" default="true" />
   <arg name="republish_color" default="true" />
+  <arg name="run_tracker" default="false" />
+  <arg name="model_path" default="/ws/models/yolov8n.onnx" />
 
   <!-- Approximate base_link -> camera_link mounting (calibrate in Phase 3.2) -->
   <arg name="camera_x" default="0.28" />
@@ -71,6 +73,17 @@
         name="map_server"
         args="$(arg map_file)"
         output="screen" />
+
+  <!-- Optional Module 1: Full 3D Human Tracker + RViz Markers -->
+  <node if="$(arg run_tracker)"
+        pkg="lite3_social_nav"
+        type="human_tracker_node.py"
+        name="human_tracker_node"
+        output="screen">
+    <rosparam file="$(find lite3_social_nav)/config/tracker_params.yaml" command="load" />
+    <param name="model_path" value="$(arg model_path)" />
+    <param name="target_frame" value="odom" />
+  </node>
 
   <!-- Optional RViz -->
   <node if="$(arg rviz)"
