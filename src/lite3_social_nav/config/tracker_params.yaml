@@ -1,0 +1,14 @@
+model_path: /ws/models/yolov8n.onnx
+color_topic: /camera/color/image_raw/compressed
+use_compressed: true
+input_size: 640
+conf_high: 0.45
+conf_low: 0.15
+new_track_thresh: 0.50
+iou_thresh: 0.45
+match_thresh: 0.30
+second_match_thresh: 0.35
+track_buffer: 20
+min_hits: 2
+publish_debug_image: true
+debug_topic: /social_nav/detector_debug/compressed
