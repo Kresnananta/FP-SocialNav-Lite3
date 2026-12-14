@@ -1,14 +1,32 @@
 model_path: /ws/models/yolov8n.onnx
 color_topic: /camera/color/image_raw/compressed
+depth_topic: /camera/depth/image_rect_raw
+color_info_topic: /camera/color/camera_info
+depth_info_topic: /camera/depth/camera_info
+extrinsics_topic: /camera/extrinsics/depth_to_color
 use_compressed: true
+
 input_size: 640
 conf_high: 0.45
-conf_low: 0.15
+conf_low: 0.22
 new_track_thresh: 0.50
 iou_thresh: 0.45
 match_thresh: 0.30
 second_match_thresh: 0.35
 track_buffer: 20
 min_hits: 2
+
+# 3D depth projection & coordinate transform
+target_frame: odom
+min_depth: 0.35
+max_depth: 5.0
+min_roi_points: 15
+camera_mount_x: 0.28
+camera_mount_y: 0.0
+camera_mount_z: 0.10
+camera_mount_roll: 0.0
+camera_mount_pitch: 0.0
+camera_mount_yaw: 0.0
+
 publish_debug_image: true
 debug_topic: /social_nav/detector_debug/compressed

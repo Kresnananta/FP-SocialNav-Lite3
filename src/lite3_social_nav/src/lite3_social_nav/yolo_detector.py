@@ -50,14 +50,24 @@ def _xywh_to_xyxy(boxes: np.ndarray) -> np.ndarray:
 
 
 class _TensorRTEngineRunner:
-    """Minimal TensorRT 8.x FP16 inference wrapper using PyCUDA."""
+    """TensorRT 8.x FP16 inference wrapper using PyCUDA or libcudart ctypes fallback."""
 
     def __init__(self, engine_path: str):
-        import pycuda.autoinit  # noqa: F401
-        import pycuda.driver as cuda
         import tensorrt as trt
 
-        self.cuda = cuda
+        self._use_pycuda = False
+        self.cuda = None
+        self._cudart = None
+
+        try:
+            import pycuda.autoinit  # noqa: F401
+            import pycuda.driver as cuda
+
+            self.cuda = cuda
+            self._use_pycuda = True
+        except ImportError:
+            self._cudart = self._load_cudart()
+
         logger = trt.Logger(trt.Logger.WARNING)
         with open(engine_path, "rb") as f, trt.Runtime(logger) as runtime:
             self.engine = runtime.deserialize_cuda_engine(f.read())
@@ -65,19 +75,42 @@ class _TensorRTEngineRunner:
             raise RuntimeError(f"Failed to deserialize TensorRT engine: {engine_path}")
 
         self.context = self.engine.create_execution_context()
-        self.stream = cuda.Stream()
         self.bindings: List[int] = []
         self.inputs = []
         self.outputs = []
+
+        if self._use_pycuda:
+            self.stream = self.cuda.Stream()
+        else:
+            import ctypes
+
+            stream_ptr = ctypes.c_void_p()
+            rc = self._cudart.cudaStreamCreate(ctypes.byref(stream_ptr))
+            if rc != 0:
+                raise RuntimeError(f"cudaStreamCreate failed with error {rc}")
+            self.stream = stream_ptr
 
         for idx in range(self.engine.num_bindings):
             name = self.engine.get_binding_name(idx)
             shape = tuple(self.engine.get_binding_shape(idx))
             dtype = trt.nptype(self.engine.get_binding_dtype(idx))
             size = int(np.prod(shape))
-            host_mem = cuda.pagelocked_empty(size, dtype)
-            dev_mem = cuda.mem_alloc(host_mem.nbytes)
-            self.bindings.append(int(dev_mem))
+            if self._use_pycuda:
+                host_mem = self.cuda.pagelocked_empty(size, dtype)
+                dev_mem = self.cuda.mem_alloc(host_mem.nbytes)
+                dev_ptr = int(dev_mem)
+            else:
+                import ctypes
+
+                host_mem = np.empty(size, dtype=dtype)
+                dev_ptr_c = ctypes.c_void_p()
+                rc = self._cudart.cudaMalloc(ctypes.byref(dev_ptr_c), ctypes.c_size_t(host_mem.nbytes))
+                if rc != 0:
+                    raise RuntimeError(f"cudaMalloc failed with error {rc}")
+                dev_mem = dev_ptr_c
+                dev_ptr = int(dev_ptr_c.value)
+
+            self.bindings.append(dev_ptr)
             entry = {
                 "name": name,
                 "shape": shape,
@@ -90,14 +123,84 @@ class _TensorRTEngineRunner:
             else:
                 self.outputs.append(entry)
 
+    @staticmethod
+    def _load_cudart():
+        import ctypes
+        import ctypes.util
+
+        candidates = [
+            "/usr/local/cuda/lib64/libcudart.so",
+            ctypes.util.find_library("cudart"),
+            "libcudart.so.11.0",
+            "libcudart.so",
+        ]
+        last_err = None
+        for lib_name in candidates:
+            if not lib_name:
+                continue
+            try:
+                lib = ctypes.CDLL(lib_name)
+                lib.cudaMalloc.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_size_t]
+                lib.cudaFree.argtypes = [ctypes.c_void_p]
+                lib.cudaStreamCreate.argtypes = [ctypes.POINTER(ctypes.c_void_p)]
+                lib.cudaStreamDestroy.argtypes = [ctypes.c_void_p]
+                lib.cudaStreamSynchronize.argtypes = [ctypes.c_void_p]
+                lib.cudaMemcpyAsync.argtypes = [
+                    ctypes.c_void_p,
+                    ctypes.c_void_p,
+                    ctypes.c_size_t,
+                    ctypes.c_int,
+                    ctypes.c_void_p,
+                ]
+                return lib
+            except OSError as exc:
+                last_err = exc
+        raise ImportError(f"Neither pycuda nor libcudart could be loaded: {last_err}")
+
+    def __del__(self):
+        if not getattr(self, "_use_pycuda", True) and getattr(self, "_cudart", None) is not None:
+            for entry in getattr(self, "inputs", []) + getattr(self, "outputs", []):
+                try:
+                    self._cudart.cudaFree(entry["device"])
+                except Exception:
+                    pass
+            if getattr(self, "stream", None) is not None:
+                try:
+                    self._cudart.cudaStreamDestroy(self.stream)
+                except Exception:
+                    pass
+
     def infer(self, inp: np.ndarray) -> np.ndarray:
         inp_entry = self.inputs[0]
         np.copyto(inp_entry["host"], inp.astype(inp_entry["dtype"], copy=False).ravel())
-        self.cuda.memcpy_htod_async(inp_entry["device"], inp_entry["host"], self.stream)
-        self.context.execute_async_v2(bindings=self.bindings, stream_handle=self.stream.handle)
         out_entry = self.outputs[0]
-        self.cuda.memcpy_dtoh_async(out_entry["host"], out_entry["device"], self.stream)
-        self.stream.synchronize()
+
+        if self._use_pycuda:
+            self.cuda.memcpy_htod_async(inp_entry["device"], inp_entry["host"], self.stream)
+            self.context.execute_async_v2(bindings=self.bindings, stream_handle=self.stream.handle)
+            self.cuda.memcpy_dtoh_async(out_entry["host"], out_entry["device"], self.stream)
+            self.stream.synchronize()
+        else:
+            import ctypes
+
+            # cudaMemcpyHostToDevice = 1, cudaMemcpyDeviceToHost = 2
+            self._cudart.cudaMemcpyAsync(
+                inp_entry["device"],
+                inp_entry["host"].ctypes.data_as(ctypes.c_void_p),
+                ctypes.c_size_t(inp_entry["host"].nbytes),
+                1,
+                self.stream,
+            )
+            self.context.execute_async_v2(bindings=self.bindings, stream_handle=int(self.stream.value))
+            self._cudart.cudaMemcpyAsync(
+                out_entry["host"].ctypes.data_as(ctypes.c_void_p),
+                out_entry["device"],
+                ctypes.c_size_t(out_entry["host"].nbytes),
+                2,
+                self.stream,
+            )
+            self._cudart.cudaStreamSynchronize(self.stream)
+
         return out_entry["host"].reshape(out_entry["shape"]).copy()
 
 
