@@ -1,0 +1,33 @@
+# Safety Velocity Filter & Watchdog configuration for DEEP Robotics Lite 3
+input_topic: /cmd_vel_sfm
+# SAFETY DEFAULT: routes to dry-run topic unless explicitly remapped for live motion
+output_topic: /cmd_vel_dryrun
+tracks_topic: /social_nav/tracked_persons
+estop_topic: /social_nav/estop
+status_topic: /social_nav/safety_status
+base_frame: base_link
+publish_rate: 20.0
+
+# Strict velocity limits (m/s and rad/s) tuned for indoor Lite 3 operation
+max_vx: 0.35
+max_vx_reverse: 0.20
+max_vy: 0.20
+max_wz: 0.50
+
+# Slew-rate / acceleration limits (m/s^2 and rad/s^2) for stable quadruped gait
+max_ax: 0.50
+max_ay: 0.35
+max_awz: 0.80
+stop_decel_multiplier: 2.0
+
+# Watchdog & sensor health timeouts (seconds)
+cmd_timeout: 0.30
+sensor_timeout: 2.0
+require_sensor_health: false
+
+# Intimate-zone hard-brake protection (meters / degrees)
+enable_intimate_brake: true
+intimate_brake_radius: 0.55
+intimate_all_around_radius: 0.45
+intimate_front_half_angle_deg: 75.0
+tracks_timeout: 1.0
