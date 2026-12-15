@@ -1,0 +1,11 @@
+global_frame: map
+robot_base_frame: base_link
+rolling_window: false
+update_frequency: 2.0
+publish_frequency: 1.0
+
+plugins:
+  - {name: static_layer, type: "costmap_2d::StaticLayer"}
+  - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+  - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+  - {name: social_layer, type: "lite3_social_nav::AsymmetricSocialLayer"}

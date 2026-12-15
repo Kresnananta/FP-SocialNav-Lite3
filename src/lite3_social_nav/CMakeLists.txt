@@ -101,3 +101,13 @@ catkin_install_python(PROGRAMS
 install(DIRECTORY config launch rviz
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
+
+if(CATKIN_ENABLE_TESTING)
+  catkin_add_gtest(test_asymmetric_social_layer
+    test/test_asymmetric_social_layer.cpp
+  )
+  target_link_libraries(test_asymmetric_social_layer
+    asymmetric_social_layer
+    ${catkin_LIBRARIES}
+  )
+endif()
