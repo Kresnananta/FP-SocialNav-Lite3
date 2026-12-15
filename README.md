@@ -1,4 +1,4 @@
-# Lite 3 Social Navigation (`lite3_social_nav`)
+# Lite 3 Social Navigation
 
 Stack navigasi sosial berbasis **ROS 1 Noetic** dan `move_base` untuk robot quadruped **DEEP Robotics Jueying Lite 3** (Jetson Orin NX + Intel RealSense + RoboSense LiDAR) dengan aturan *proxemics* Hall dan konvensi menyalip sisi kiri.
 
