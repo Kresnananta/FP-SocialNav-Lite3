@@ -1,0 +1,38 @@
+# Toggleable Social Force Model (SFM) velocity modifier parameters
+enable_sfm: true
+input_topic: /cmd_vel_nav
+output_topic: /cmd_vel_sfm
+tracks_topic: /social_nav/tracked_persons
+enable_topic: /social_nav/enable_sfm
+marker_topic: /social_nav/sfm_force_marker
+base_frame: base_link
+
+# Helbing-style SFM geometry & anisotropic parameters
+robot_radius: 0.30
+human_radius: 0.25
+influence_range: 2.60
+repulsion_A: 0.65
+repulsion_B: 0.55
+anisotropy_lambda: 0.35
+
+# Indonesia left-passing convention ("left", "right", or "none")
+passing_side: left
+tangential_gain: 0.45
+ttc_gain: 0.50
+
+# Force-to-velocity mapping & perturbation limits
+force_to_vel_gain: 0.35
+yaw_align_gain: 0.65
+max_delta_vx: 0.25
+max_delta_vy: 0.18
+max_delta_wz: 0.30
+
+# Velocity envelope alignment
+max_vx: 0.35
+max_vx_reverse: 0.15
+max_vy: 0.20
+max_wz: 0.50
+min_active_speed: 0.02
+min_active_wz: 0.05
+allow_reverse_below_dist: 0.75
+tracks_timeout: 1.0

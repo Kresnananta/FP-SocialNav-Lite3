@@ -1,0 +1,17 @@
+base_global_planner: global_planner/GlobalPlanner
+base_local_planner: teb_local_planner/TebLocalPlannerROS
+
+# Periodic global replanning allows GlobalPlanner to bend smoothly left around moving humans
+planner_frequency: 1.5
+controller_frequency: 5.0
+planner_patience: 5.0
+controller_patience: 10.0
+max_planning_retries: 5
+oscillation_timeout: 8.0
+oscillation_distance: 0.2
+make_plan_clear_costmap: true
+make_plan_add_unreachable_goal: false
+clearing_radius: 0.8
+shutdown_costmaps: false
+clearing_rotation_allowed: false
+recovery_behavior_enabled: true

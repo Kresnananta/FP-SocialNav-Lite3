@@ -1,0 +1,135 @@
+<launch>
+  <!-- SAFETY DEFAULT: false routes cmd_vel_safety_filter output to /cmd_vel_dryrun -->
+  <arg name="enable_motion" default="false" />
+  <!-- Toggleable SFM: false = Mode B (costmap + safety), true = Mode C (costmap + SFM + safety) -->
+  <arg name="enable_sfm" default="true" />
+  <!-- Optionally launch onboard TensorRT human tracker inside the same overlay -->
+  <arg name="run_perception" default="false" />
+  <arg name="model_path" default="/home/ysc/social_nav_ws/models/yolov8n_fp16.engine" />
+  <arg name="map_file" default="/home/ysc/social_nav_ws/maps/lab_660x300.yaml" />
+
+  <arg name="use_amcl" default="true" />
+  <arg name="publish_odom_tf" default="true" />
+  <arg name="publish_lidar_tf" default="true" />
+  <arg name="require_sensor_health" default="false" />
+  <arg name="rviz" default="false" />
+
+  <arg name="initial_pose_x" default="0.0" />
+  <arg name="initial_pose_y" default="0.0" />
+  <arg name="initial_pose_a" default="0.0" />
+
+  <!-- Broadcast odom -> base_link from /leg_odom and publish /social_nav/odom -->
+  <node if="$(arg publish_odom_tf)"
+        pkg="lite3_social_nav"
+        type="leg_odom_tf_broadcaster.py"
+        name="leg_odom_tf_broadcaster"
+        output="screen">
+    <param name="odom_frame" value="odom" />
+    <param name="base_frame" value="base_link" />
+    <param name="flatten_2d" value="true" />
+    <param name="publish_tf" value="true" />
+    <param name="output_odom_topic" value="/social_nav/odom" />
+  </node>
+
+  <!-- Static TF matching factory navigation.launch: base_link -> rslidar -->
+  <node if="$(arg publish_lidar_tf)"
+        pkg="tf"
+        type="static_transform_publisher"
+        name="lidar2base_publisher"
+        args="0.16 0 0.45 1.57 0 0 base_link rslidar 50" />
+
+  <!-- Optional Module 1: Onboard 3D Human Detection & Tracking -->
+  <include if="$(arg run_perception)"
+           file="$(find lite3_social_nav)/launch/jetson_perception.launch">
+    <arg name="model_path" value="$(arg model_path)" />
+    <arg name="publish_odom_tf" value="false" />
+    <arg name="target_frame" value="odom" />
+  </include>
+
+  <!-- Static 2D Lab Map -->
+  <node pkg="map_server"
+        type="map_server"
+        name="map_server"
+        args="$(arg map_file)"
+        output="screen" />
+
+  <!-- AMCL 2D Localization (omni-corrected for quadruped vx/vy/wz) -->
+  <node if="$(arg use_amcl)"
+        pkg="amcl"
+        type="amcl"
+        name="amcl"
+        output="screen">
+    <remap from="scan" to="/scan" />
+    <param name="odom_model_type" value="omni-corrected" />
+    <param name="odom_frame_id" value="odom" />
+    <param name="base_frame_id" value="base_link" />
+    <param name="global_frame_id" value="map" />
+    <param name="initial_pose_x" value="$(arg initial_pose_x)" />
+    <param name="initial_pose_y" value="$(arg initial_pose_y)" />
+    <param name="initial_pose_a" value="$(arg initial_pose_a)" />
+    <param name="laser_max_range" value="12.0" />
+    <param name="min_particles" value="300" />
+    <param name="max_particles" value="1500" />
+    <param name="update_min_d" value="0.1" />
+    <param name="update_min_a" value="0.15" />
+    <param name="transform_tolerance" value="0.5" />
+    <param name="odom_alpha1" value="0.15" />
+    <param name="odom_alpha2" value="0.15" />
+    <param name="odom_alpha3" value="0.15" />
+    <param name="odom_alpha4" value="0.15" />
+    <param name="odom_alpha5" value="0.15" />
+  </node>
+
+  <node unless="$(arg use_amcl)"
+        pkg="tf"
+        type="static_transform_publisher"
+        name="map2odom_publisher"
+        args="0 0 0 0 0 0 map odom 50" />
+
+  <!-- Module 2: move_base with AsymmetricSocialLayer + socially-tuned TEB -->
+  <node pkg="move_base"
+        type="move_base"
+        respawn="false"
+        name="move_base"
+        output="screen">
+    <remap from="cmd_vel" to="/cmd_vel_nav" />
+
+    <rosparam file="$(find lite3_social_nav)/config/social_common_costmap.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find lite3_social_nav)/config/social_global_costmap.yaml" command="load" ns="global_costmap" />
+
+    <rosparam file="$(find lite3_social_nav)/config/social_common_costmap.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find lite3_social_nav)/config/social_local_costmap.yaml" command="load" ns="local_costmap" />
+
+    <rosparam file="$(find lite3_social_nav)/config/baseline_global_planner.yaml" command="load" />
+    <rosparam file="$(find lite3_social_nav)/config/social_teb_params.yaml" command="load" />
+    <rosparam file="$(find lite3_social_nav)/config/social_move_base_params.yaml" command="load" />
+  </node>
+
+  <!-- Module 3A: Toggleable Social Force Model Velocity Modifier (/cmd_vel_nav -> /cmd_vel_sfm) -->
+  <node pkg="lite3_social_nav"
+        type="sfm_velocity_modifier.py"
+        name="sfm_velocity_modifier"
+        output="screen">
+    <rosparam file="$(find lite3_social_nav)/config/sfm_params.yaml" command="load" />
+    <param name="enable_sfm" value="$(arg enable_sfm)" />
+  </node>
+
+  <!-- Module 3B: Strict Safety Clamp, Watchdog & Intimate Brake (/cmd_vel_sfm -> /cmd_vel_dryrun or /cmd_vel) -->
+  <node pkg="lite3_social_nav"
+        type="cmd_vel_safety_filter.py"
+        name="cmd_vel_safety_filter"
+        output="screen">
+    <rosparam file="$(find lite3_social_nav)/config/safety_filter_params.yaml" command="load" />
+    <param name="output_topic" value="/cmd_vel" if="$(arg enable_motion)" />
+    <param name="output_topic" value="/cmd_vel_dryrun" unless="$(arg enable_motion)" />
+    <param name="require_sensor_health" value="$(arg require_sensor_health)" />
+  </node>
+
+  <!-- Optional RViz -->
+  <node if="$(arg rviz)"
+        pkg="rviz"
+        type="rviz"
+        name="lite3_social_overlay_rviz"
+        args="-d $(find lite3_social_nav)/rviz/lite3_social_nav.rviz"
+        output="screen" />
+</launch>

@@ -95,6 +95,7 @@ catkin_install_python(PROGRAMS
   scripts/leg_odom_tf_broadcaster.py
   scripts/human_detector_2d_node.py
   scripts/human_tracker_node.py
+  scripts/sfm_velocity_modifier.py
   scripts/cmd_vel_safety_filter.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )

@@ -68,6 +68,14 @@ fi
 
 rsync "${RSYNC_FLAGS[@]}" "${PKG_SRC}/" "${JETSON_HOST}:${REMOTE_WS}/src/lite3_social_nav/"
 
+if [ -d "${REPO_ROOT}/maps" ]; then
+    echo "[deploy] Syncing maps -> ${JETSON_HOST}:${REMOTE_WS}/maps"
+    if [ "$DRY_RUN" = false ]; then
+        ssh "$JETSON_HOST" "mkdir -p ${REMOTE_WS}/maps"
+    fi
+    rsync "${RSYNC_FLAGS[@]}" "${REPO_ROOT}/maps/" "${JETSON_HOST}:${REMOTE_WS}/maps/"
+fi
+
 if [ "$DO_BUILD" = true ] && [ "$DRY_RUN" = false ]; then
     echo "[deploy] Building overlay workspace on Jetson..."
     ssh "$JETSON_HOST" "bash -lc 'source /opt/ros/noetic/setup.bash && if [ -f /home/ysc/lite_cog/nav/devel/setup.bash ]; then source /home/ysc/lite_cog/nav/devel/setup.bash --extend; fi && cd ${REMOTE_WS} && catkin_make'"

@@ -1,0 +1,93 @@
+TebLocalPlannerROS:
+  controller_frequency: 5.0
+  footprint_model:
+    type: polygon
+    vertices: [[-0.3, -0.2], [-0.3, 0.2], [0.3, 0.2], [0.3, -0.2]]
+
+  odom_topic: /social_nav/odom
+  map_frame: map
+
+  # Trajectory (viapoint-tuned so TEB follows GlobalPlanner's left-passing social curve)
+  teb_autosize: true
+  dt_ref: 0.5
+  dt_hysteresis: 0.1
+  min_samples: 3
+  max_samples: 80
+  global_plan_overwrite_orientation: false
+  allow_init_with_backwards_motion: false
+  global_plan_viapoint_sep: 0.25
+  via_points_ordered: true
+  max_global_plan_lookahead_dist: 1.5
+  global_plan_prune_distance: 1.5
+  exact_arc_length: false
+  force_reinit_new_goal_dist: 1.0
+  force_reinit_new_goal_angular: 0.78
+  feasibility_check_no_poses: 5
+  feasibility_check_lookahead_distance: 1.0
+  publish_feedback: false
+  min_resolution_collision_check_angular: 3.1415926
+  control_look_ahead_poses: 5
+  prevent_look_ahead_poses_near_goal: 0
+
+  # Robot (clamped to operational safety limits)
+  max_vel_x: 0.35
+  max_vel_x_backwards: 0.15
+  max_vel_y: 0.20
+  max_vel_trans: 0.35
+  max_vel_theta: 0.50
+  acc_lim_x: 0.50
+  acc_lim_y: 0.30
+  acc_lim_theta: 0.60
+  min_turning_radius: 0.0
+  wheelbase: 0.0
+  cmd_angle_instead_rotvel: false
+  is_footprint_dynamic: false
+  use_proportional_saturation: true
+  transform_tolerance: 1.0
+
+  # GoalTolerance
+  xy_goal_tolerance: 0.25
+  yaw_goal_tolerance: 0.20
+  free_goal_vel: false
+  trans_stopped_vel: 0.05
+  theta_stopped_vel: 0.05
+  complete_global_plan: true
+
+  # Obstacles (social clearance margins)
+  min_obstacle_dist: 0.25
+  inflation_dist: 0.35
+  dynamic_obstacle_inflation_dist: 0.40
+  include_dynamic_obstacles: true
+  include_costmap_obstacles: true
+  costmap_obstacles_behind_robot_dist: 1.2
+  obstacle_poses_affected: 15
+  legacy_obstacle_association: false
+  obstacle_association_force_inclusion_factor: 1.5
+  obstacle_association_cutoff_factor: 5
+  costmap_converter_plugin: "costmap_converter::CostmapToPolygonsDBSMCCH"
+  costmap_converter:
+    CostmapToPolygonsDBSMCCH:
+      cluster_max_distance: 0.3
+      cluster_max_pts: 30
+      cluster_min_pts: 2
+      convex_hull_min_pt_separation: 0.1
+  costmap_converter_spin_thread: false
+  obstacle_proximity_ratio_max_vel: 0.7
+  obstacle_proximity_lower_bound: 0.2
+  obstacle_proximity_upper_bound: 0.6
+
+  # Optimization
+  optimization_activate: true
+  penalty_epsilon: 0.05
+  weight_kinematics_forward_drive: 800
+  weight_obstacle: 100
+  weight_viapoint: 80
+
+  # Homotopy Class Planner
+  enable_homotopy_class_planning: false
+
+  # Recovery (disable shrink_horizon_backup/oscillation_recovery to avoid Noetic TEB g2o SIGSEGV)
+  shrink_horizon_backup: false
+  shrink_horizon_min_duration: 10
+  oscillation_recovery: false
+  divergence_detection: false
