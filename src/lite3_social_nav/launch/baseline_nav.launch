@@ -84,7 +84,7 @@
   <!-- move_base with factory footprint, GlobalPlanner, and safety-clamped TEB -->
   <node pkg="move_base"
         type="move_base"
-        respawn="false"
+        respawn="true"
         name="move_base"
         output="screen">
     <remap from="cmd_vel" to="/cmd_vel_dryrun" unless="$(arg enable_motion)" />
