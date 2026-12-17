@@ -64,13 +64,7 @@ TebLocalPlannerROS:
   legacy_obstacle_association: false
   obstacle_association_force_inclusion_factor: 1.5
   obstacle_association_cutoff_factor: 5
-  costmap_converter_plugin: "costmap_converter::CostmapToPolygonsDBSMCCH"
-  costmap_converter:
-    CostmapToPolygonsDBSMCCH:
-      cluster_max_distance: 0.3
-      cluster_max_pts: 30
-      cluster_min_pts: 2
-      convex_hull_min_pt_separation: 0.1
+  costmap_converter_plugin: ""
   costmap_converter_spin_thread: false
   obstacle_proximity_ratio_max_vel: 0.7
   obstacle_proximity_lower_bound: 0.2

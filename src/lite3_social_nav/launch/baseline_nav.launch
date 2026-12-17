@@ -5,6 +5,8 @@
   <arg name="use_amcl" default="true" />
   <arg name="publish_odom_tf" default="true" />
   <arg name="publish_lidar_tf" default="true" />
+  <arg name="run_perception" default="false" />
+  <arg name="model_path" default="/home/ysc/social_nav_ws/models/yolov8n_fp16.engine" />
   <arg name="rviz" default="false" />
 
   <arg name="initial_pose_x" default="0.0" />
@@ -30,6 +32,14 @@
         type="static_transform_publisher"
         name="lidar2base_publisher"
         args="0.16 0 0.45 1.57 0 0 base_link rslidar 50" />
+
+  <!-- Optional passive Module 1 perception for Mode A quantitative metrics recording -->
+  <include if="$(arg run_perception)"
+           file="$(find lite3_social_nav)/launch/jetson_perception.launch">
+    <arg name="model_path" value="$(arg model_path)" />
+    <arg name="publish_odom_tf" value="false" />
+    <arg name="target_frame" value="odom" />
+  </include>
 
   <!-- Static 2D Lab Map -->
   <node pkg="map_server"
